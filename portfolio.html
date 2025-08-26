@@ -1,0 +1,429 @@
+<html>
+<head>
+  <title>Shashika Srimal</title>
+  <style>
+    /* Reset + Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif,Arial,Tahoma ;
+    }
+    body {
+      background: #f4f4f9;
+      color: #3d3d3d;
+      transition: background 0.5s, color 0.5s;
+    }
+    body.dark {
+      background: #1a1a1a;
+      color: #dddddd;
+    }
+
+    /* Header */
+    header {
+      background: #3d3d3d;
+      color: #ffffff;
+      padding: 25px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background 0.5s;
+    }
+    body.dark header {
+      background: #222222;
+    }
+    header h1 {
+      font-size: 32px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    nav ul li {
+      margin: 0 15px;
+    }
+    nav ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ff9800;
+    }
+
+    /* Dark Mode Button */
+    .toggle-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: #ff9800;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #ffffff;
+      transition: background 0.3s;
+    }
+    .toggle-btn:hover {
+      background: #e68900;
+    }
+
+    /* Section */
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 23px;
+    }
+
+    /* About */
+    #about {
+      text-align: center;
+    }
+    #about img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    #about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 17.6px;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s, background 0.5s;
+    }
+    body.dark .project-card {
+      background: #2a2a2a;
+    }
+    .project-card:hover {
+      transform: scale(1.03);
+    }
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .project-card h3 {
+      margin-bottom: 10px;
+    }
+    .project-card a {
+      color: #ff9800;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .skill {
+      background: #ffffff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: background 0.3s, color 0.3s;
+    }
+    .skill:hover {
+      background: #ff9800;
+      color: #ffffff;
+    }
+    body.dark .skill {
+      background: #2a2a2a;
+      color: #dddddd;
+    }
+
+
+    /* Education */
+    .Education {
+      display: grid;
+      gap: 20px;
+    }
+    .Education-card {
+      background: #fefefe;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s, background 0.5s;
+    }
+    body.dark .Education-card {
+      background: #2a2a2a;
+    }
+    .Education-card:hover {
+      transform: scale(1.03);
+    }
+    .Education-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .Education-card h3 {
+      margin-bottom: 10px;
+    }
+    .Education-card a {
+      color: #ff9800;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    
+    /* Contact */
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+    #contact input, #contact textarea {
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+      background: #ffffff;
+    }
+    body.dark #contact input, 
+    body.dark #contact textarea {
+      background: #2a2a2a;
+      color: #dddddd;
+      border: 1px solid #444444;
+    }
+    #contact button {
+      padding: 10px;
+      background: #3d3d3d;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #contact button:hover {
+      background: #ff9800;
+    }
+
+    /* Footer */
+    footer {
+      background: #3d3d3d;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    /* Image Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .modal span {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      font-size: 2rem;
+      color: #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+    <h1>Shashika Srimal</h1>
+    <p>Web Developer | UI/UX Designer</p>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <img src="aboutme.jpg" alt="My Photo">
+    <p>
+      Hi, I'm Shashika Srimal, a passionate web developer and UI/UX Designer. 
+      I enjoy building responsive, creative, and user-friendly websites. My goal 
+      is to contribute to real-world projects and grow as a software engineer.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <!--<img src="project1.jpg" alt="Project 1" onclick="openModal(this)">-->
+        <h3>Portfolio Website</h3>
+        <p>Responsive personal portfolio built using HTML, CSS, and JavaScript.</p>
+        <a href="#">GitHub Link</a>
+      </div>
+      <div class="project-card">
+        <!--<img src="project2.jpg" alt="Project 2" onclick="openModal(this)">-->
+        <h3>Weather App</h3>
+        <p>Weather application that fetches real-time data using API.</p>
+        <a href="#">GitHub Link</a>
+      </div>
+      <div class="project-card">
+        <!--<img src="project3.jpg" alt="Project 3" onclick="openModal(this)">-->
+        <h3>Todo List App</h3>
+        <p>Simple todo list app with local storage support.</p>
+        <a href="#">GitHub Link</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">GitHub</div>
+    </div>
+  </section>
+
+   <!-- Educatuin -->
+  <section id="Education">
+    <h2>Education</h2>
+    <div class="Education">
+      <div class="Education-card">
+        <h3>BICT [Hons]</h3>
+        <p>Bachelor of Information Communication Technology.<br>
+        Rajarata University Of Sri Lanka<br>
+        Technology Faculty</p>
+      </div>
+      <div class="Education-card">
+        <h3>GCE A/L Examination</h3>
+        <p>GCE Advanced Level Examination-2022<br>
+        Swarnajayanthi Collage<br>
+        Kegalle</p>
+      </div>
+      <div class="Education-card">
+        <h3>GCE O/L Examination</h3>
+        <p>GCE Ordinary Level Examination-2018<br>
+        Swarnajayanthi Collage<br>
+        Kegalle</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p style="text-align:center; margin-top:10px;">
+      Or reach me at:
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a> |
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 John Doe. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="imgModal" class="modal">
+    <span onclick="closeModal()">&times;</span>
+    <img id="modalImg">
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      let btn = document.querySelector(".toggle-btn");
+      if (document.body.classList.contains("dark")) {
+        btn.textContent = "☀️ Light";
+      } else {
+        btn.textContent = "🌙 Dark";
+      }
+    }
+
+    // Section scroll animations
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const secTop = sec.getBoundingClientRect().top;
+        if (secTop < window.innerHeight - 100) {
+          sec.classList.add("show");
+        }
+      });
+    });
+
+    // Contact form demo
+    function validateForm() {
+      alert("Thank you for your message! (Demo only)");
+      return false;
+    }
+
+    // Image modal
+    function openModal(img) {
+      document.getElementById("imgModal").style.display = "flex";
+      document.getElementById("modalImg").src = img.src;
+    }
+    function closeModal() {
+      document.getElementById("imgModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
